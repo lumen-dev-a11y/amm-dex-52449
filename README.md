@@ -4,9 +4,15 @@ A minimal CPMM AMM DEX demo using a **524.49-inspired dynamic fee strategy**.
 
 ## What this is
 
-- `SimpleCPMMDex.sol`: constant-product AMM (x*y=k)
+Core architecture (Uniswap-like split):
+- `AMMFactory.sol`: create pools for token pairs
+- `AMMPool.sol`: pair pool, LP shares, swap execution
+- `AMMRouter.sol`: user-facing add/remove liquidity + swap entrypoint
 - `DynamicFeeStrategy52449.sol`: dynamic fee controller inspired by the 524.49 competition strategy
-- Fee is hard-capped at **0.3% (30 bps)**
+
+(legacy single-contract demo kept: `SimpleCPMMDex.sol`)
+
+Fee is hard-capped at **0.3% (30 bps)**.
 
 ## Fee policy (<=0.3%)
 
